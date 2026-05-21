@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Agenda Pimpinan - AgendaPro Zero-Error</title>
+    <link rel="stylesheet" href="styles_v2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-rocket"></i> AgendaPro Zero-Error</h1>
+            <nav>
+                <a href="list_agenda.html">Lihat Agenda</a>
+            </nav>
+        </header>
+
+        <div class="card">
+            <h2>Agenda Pencatatan Pimpinan</h2>
+            <form id="agendaForm">
+                
+                <div class="form-group">
+                    <label for="rawInput"><i class="fas fa-keyboard"></i> Mulai ketik deskripsi agenda.</label>
+                    <textarea id="rawInput" name="raw_input" rows="4" placeholder="Contoh: Rapat Dewan Direksi jam 09:00 di Ruang Jupiter." required></textarea>
+                </div>
+                
+                <div class="status-bar neutral" id="validationStatus">
+                    <i class="fas fa-info-circle"></i> Harap isi semua kolom wajib.
+                </div>
+
+                <h3>Konfirmasi Data Cepat</h3>
+                
+                <div class="form-grid"> 
+                    <div class="form-group">
+                        <label for="start_time"><i class="fas fa-clock"></i> Waktu Mulai</label>
+                        <input type="datetime-local" id="start_time" name="waktu_mulai" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location"><i class="fas fa-map-marker-alt"></i> Lokasi</label>
+                        <input type="text" id="location" name="lokasi" placeholder="Lokasi kegiatan" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event_type"><i class="fas fa-tag"></i> Jenis Kegiatan</label>
+                        <select id="event_type" name="jenis_kegiatan" required>
+                            <option value="">-- Pilih --</option>
+                            <option value="Rapat">Rapat Internal/Eksternal</option>
+                            <option value="Perjalanan">Perjalanan Bisnis</option>
+                            <option value="Pribadi">Aktivitas Pribadi</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="attendees"><i class="fas fa-users"></i> Peserta/Pihak Terkait</label>
+                        <input type="text" id="attendees" name="peserta" placeholder="Nama, Jabatan (Opsional)">
+                    </div>
+                    
+                    <input type="hidden" name="pengisi_nama" value="Tim">
+                    <input type="hidden" id="status_konflik" name="status_konflik" value="Clear">
+                </div> 
+
+                <div class="alert-box neutral" id="conflictStatus">
+                    <i class="fas fa-check-circle"></i> Jadwal Clear. Data dikirim ke Backend untuk penyimpanan permanen...
+                </div>
+                
+                <button type="submit" class="btn-submit" id="submitBtn" disabled>
+                    <i class="fas fa-save"></i> Verifikasi & Simpan (Siap Kirim)
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="scripts_v2.js"></script>
+</body>
+</html>

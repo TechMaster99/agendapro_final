@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Agenda Pimpinan</title>
+    <link rel="stylesheet" href="styles_v2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* Gaya tambahan untuk modal */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4); 
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto; 
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; 
+            border-radius: 8px;
+        }
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close-btn:hover,
+        .close-btn:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-list-alt"></i> Daftar Agenda Pimpinan</h1>
+            <nav>
+                <a href="new_agenda_input.html"><i class="fas fa-plus-circle"></i> Tambah Agenda Baru</a>
+            </nav>
+        </header>
+
+        <div class="card">
+            <h2><i class="fas fa-calendar-alt"></i> Agenda Tersimpan</h2>
+            
+            <div class="status-bar neutral" id="loadingStatus">
+                <i class="fas fa-sync fa-spin"></i> Memuat data dari server...
+            </div>
+
+            <table id="agendaTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>WAKTU MULAI</th>
+                        <th>JENIS KEGIATAN</th>
+                        <th>LOKASI</th>
+                        <th>DESKRIPSI (INPUT MENTAH)</th>
+                        <th>AKSI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="6" style="text-align:center;">Gagal memuat data.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3><i class="fas fa-edit"></i> Edit Agenda</h3>
+            <form id="editForm">
+                <input type="hidden" id="edit_id" name="id">
+
+                <div class="form-group">
+                    <label for="edit_raw_input">Deskripsi Agenda</label>
+                    <textarea id="edit_raw_input" name="raw_input" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="edit_location">Lokasi</label>
+                        <input type="text" id="edit_location" name="lokasi" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit_event_type">Jenis Kegiatan</label>
+                        <select id="edit_event_type" name="jenis_kegiatan" required>
+                            <option value="Rapat">Rapat Internal/Eksternal</option>
+                            <option value="Perjalanan">Perjalanan Bisnis</option>
+                            <option value="Pribadi">Aktivitas Pribadi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit_attendees">Peserta/Pihak Terkait</label>
+                    <input type="text" id="edit_attendees" name="peserta">
+                </div>
+
+                <button type="submit" class="btn-submit" id="saveEditBtn">
+                    <i class="fas fa-save"></i> Simpan Perubahan
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="scripts_v2.js"></script>
+</body>
+</html>
